@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data | Dancing with the Stars</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+            font-family: 'Karla', Arial, sans-serif;
+            line-height: 1.6;
+            color: white;
+            background-color: #0a1630;
+        }
+
+        hr {
+            border: 1px solid #26385c;
+            margin: 30px 0;
+        }
+
+        a { color: #9db4d6; }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 500;
+            letter-spacing:0;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #1b2d52;
+            border: 1px solid #4a6191;
+            color: #e8ecf3;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px dashed #4a6191;
+        }
+
+    </style>
+</head>
+<body>
+
+    <p>Dancing with the Stars: Who's most likely to win?</p>
+    <hr>
+
+    <main>
+        <p><a class="button" href="index_final.html">&larr; Home</a></p>
+
+    <h1>Our data</h1>
+
+    <h2>contestants.csv</h2>
+    <p>This file contains one record for each of the 381 celebrity contestants on Dancing with the Stars, Seasons 1–32 excluding Season 15. For each celebrity it gives their name, professional partner, industry, hometown, age, season, final placement and weekly judge scores. It combines a public Kaggle dataset with a prior dance experience variable we built from Wikipedia biographies, interviews and news coverage. That variable labels each celebrity Yes (102) or No (279), depending on whether they had any dance training or choreographed performance experience before the show. </p>
+    <p>We built it from a <a href="https://www.kaggle.com/datasets/brupley/dancing-with-the-stars-dataset">Kaggle dataset</a> and a second file we made about prior dance experience.</p>
+    <hr>
+
+    <h2>dances.csv</h2>
+    <p>Contents: Dances Data: Celebrity, judges’ scores, dance style, song, etc.
+        Cleaning and missing values: contestants.csv merges dancing_with_the_stars_dataset.csv (from Kaggle) and dwts_prior_dance_exp.csv (from Claude). Season 15 was dropped because it features returning competitors from previous seasons.
+    <p>It comes from this<a href=https://github.com/howisonlab/dwts_dataset/blob/main/dwts_scrapy/scores.json> Github dataset</a>.</p>
+    <hr>
+
+    <h2>Cleaning the data</h2>
+    <p>Season 15 (13 contestants) was removed because it featured only returning contestants, leaving 381 contestants across 31 seasons. Weekly totals were recalculated using judges 1–3 only, so every weekly score is out of 30 and can be compared across seasons. The prior dance experience variable was joined to the Kaggle data by celebrity name, after removing extra spaces from names. Weeks after a contestant's elimination are recorded as 0 and are excluded when calculating average scores. </p>
+    <hr>
+
+    <h2>AI disclosure</h2>
+    <p>The prior_dance_experience variable was created with Claude Opus 5.5 (Anthropic, 2026). Claude labelled each celebrity, checked each label against public sources (mainly Wikipedia biographies, interviews and news articles), and recorded a source link for every contestant. The authors reviewed a random subset of 40 labels to confirm their accuracy. Because the labels rely on publicly reported information, a "No" may miss experience that was never reported.</p>
+
+</body>
+</html>

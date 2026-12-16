@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dancing with the Stars</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+    <style>
+ body {
+    margin: 0;
+    font-family: "Arial", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #e8ecf3;
+    background-color: #0a1630;
+}
+
+h1, h2, h3, .card strong {
+    font-family: "Karla", Arial, serif;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+        header, main {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        header, h1, h2, h3 {
+            font-family: 'Fraunces', Georgia, sans-serif;
+        }
+
+        header {
+            font-size: 32px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        hr {
+            border: 1px solid #26385c;
+            margin: 30px 0;
+        }
+
+        /* buttons */
+        .button {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 12px 24px;
+            background-color: #9db4d6;
+            color: #0a1630;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+/* page layout and connecting data and vis htmls */
+    </style>
+</head>
+<body>
+<header>Dancing with the Stars: Who's most likely to win</header>
+<hr>
+    <main>
+        <h1>Who takes home the trophy?</h1>
+        <figure class = "hero" style = "float: right; margin: -64px 0 16px 28px">
+            <img src ="DWTS_Mirrorball_Trophy.jpg"
+            alt = "The Dancing with the Stars Mirrorball Trophy"
+            width="320">
+        </figure>
+
+        <p><strong>Research question:</strong> How do non-score contestant and performance characteristics correlate with judges' scores on Dancing with the Stars?</p>
+        
+        <a class="button" href="data_final2.html">Explore the data &rarr;</a>
+        <a class="button" href="dashboard_final2.html">Visualization dashboard &rarr;</a>
+
+        <h2>Introduction</h2>
+        <p>We watch the show, and there's always a debate about whether athletes or people with prior dance experience have a better chance of winning. We wanted to explore how factors such as dance experience, dance style, and the industry a star comes from might influence judges' scores and help predict which backgrounds are more likely to lead to a win.</p>
+        <hr>
+
+        <h2>Predictions</h2>
+        <p>We had several initial predictions. The first was that contestants who had a background of being athletes or performance art would have higher judges’ scores on average. Athletes would have good coordination and muscle memory training, while musicians or dancers would understand rhythm and timing. When looking at dance styles we believed some styles would be easier to score well on because of lower technical difficulty, we thought styles like the waltz because it's learned by first-time dancers would be the easiest and Samba, for example, or the quickstep would be tough because of the speed and timing. We aren’t well versed in these dance styles and were making general assumptions. We discuss if our predictions are correct in key findings and our conclusion. 
+        </p>
+        <hr>
+
+        <h2>Methods</h2>
+        <p>1. Data Sources 
+        </p>
+
+        <p>Our project combines DWTS scoring information with a contestant dataset containing variables such as prior dance experience and industry background. Our final dataset is a merged workbook that documents the performance records of all seasons, except for season 15 because the contestants returned for an All-Stars season. The main outcome measure is judges' scores for a performance, averaged in a calculated field in our workbook. This is better than total score because the number of judges changes between seasons and scores can be different. Missing scores are considered missing not 0 because that would be inaccurate. Our datasets are linked in the data webpage above.
+        </p>
+
+        <p>2. Analysis
+        </p>
+
+        <p>For score analyses, again the primary variable is the average judges’ score for an individual performance. Individual judges’ scores are averaged within each performance so that a performance with more judges does not automatically count as several separate observations. This also avoids relying on total scores, which may not be directly comparable when the number of judges differs. Industry comparisons use contestant-season information alongside performance averages. A contestant who competes in multiple seasons can appear once in each season, rather than being treated as a new person in every weekly performance.    
+        </p>
+
+        <p>3. Scope 
+        </p>
+
+        <p>The project is more of an exploration. We wanted to try to draw comparisons and find patterns. This means our final result does not establish that industry or dance style causes higher scores or elimination. Scores and elimination outcomes may also reflect season, week, contestant progression, professional partner, choreography, and audience voting. Industry categories are broad, and some combinations have small samples. We also had to create categories because some contestants could be athletes and actors, as an example. We knew we wanted to explore prior dance experience because that is the most highly contested characteristic amongst fans. Our predictions informed the variables we ended up using.    
+        </p>
+
+        <hr>
+
+        <h2>Key Findings</h2>    
+         <p>The scatterplots examine the effect of prior dance experience on a contestant's initial performance and final placement. Contestants with prior dance experience have an advantage because they averaged 20.8 out of 30 in Week 1, compared with 18.6 for those without, and twice as many finished in the top three (38% vs. 19%). Week 1 scores were moderately related to final placement in both groups, so early scores give a reasonable but imperfect sign of how far a contestant will go.    
+        </p>
+         <p>The ranked dot plot examines the impact of contestant’s assigned professional ballroom partner and their performance on the show, using weekly total scores as a metric. Pro averages ranged from about 19 to 26 out of 30. Derek Hough, Valentin Chmerkovskiy and Mark Ballas ranked highest. Pros with a higher share of experienced partners tended to rank higher, but the relationship was modest. Several top-ranked pros, such as Sasha Farber and Julianne Hough, mostly partnered celebrities without dance experience. Each pro's partners' scores varied widely, typically by about 10 points, so the partner alone doesn't determine a celebrity's score.   
+        </p>
+        <hr>
+
+        <h2>Surprising Trends</h2>
+        <p>1. Prior dance experience helps but does not determine outcomes. Most contestants we believe 279 of 381 had no prior dance experience, and the no-experience contestants still had winners. </p>
+        <p>2. A season strong start matters for winning. Trend lines show that contestants who do well in week 1 tend to continue doing well.</p>
+        <p>3. Dance style explains less than expected. Cha-Cha-Cha for example produces scores from 4 to 10, so the same dance can go good or bad. There are to many moving pieces. </p>
+        <p>4. Elimination risk swings by industry. Jazz is the riskiest style for actors (28% elimination rate) and athletes (24%) but show 0 percent for music stars. These gaps are large enough to catch the eye though they may reflect a small number of couples. </p>
+        <p>5. Pro rankings only loosely track partner experience, but pros with more experienced partners lead toward higher averages, but generally hold at averages. </p>
+        <hr>
+
+        <h2>Conclusion</h2>
+        <p>We can conclude that two characteristics are related to performance. Prior dance experience is related to both higher Week 1 scores and better final placement. A contestant's professional partner is related to their average judge score. Both relationships are correlations, not proof of cause. Dance style shows only a weak relationship with scores: most styles average similar scores, though Freestyle and Contemporary score somewhat higher. Those styles have more creative freedom. We could not determine a consistent relationship between dance style, industry and elimination, because the pattern changes from one industry to another and many groups are small.</p>
+        <hr>
+
+        <h2>Limitations</h2>
+        <p>We found trends, but not causation. We observe and detail the patterns we saw across seasons but don’t have a way to test whether experience, style, or partner can cause the result of winning or getting eliminated. Other limitations are that deciding what counts as dance experience can be subjective or vary between some classical training and being a dancer as a career. We also had small sample sizes for rarer samples, so some squares specifically in the heatmap reflect a greater number of people than others. Lastly, fan votes play a big role in deciding who goes home. Eliminations are based on judges’ scores and viewer votes. Our graphs take into account that fan votes are part of the equation but overall makes it hard to deduce what is the true cause of an elimination. </p>
+    </main>
+
+</body>
+</html>
